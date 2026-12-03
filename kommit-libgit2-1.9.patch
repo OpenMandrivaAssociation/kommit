@@ -1,0 +1,22 @@
+libgit2 1.9's blame.h uses git_signature and git_repository without
+including the header that defines them.
+--- kommit-v1.7.1/src/libkommit/blame.h	2024-11-27 17:39:41.000000000 +0100
++++ kommit-v1.7.1/src/libkommit/blame.h	2026-12-03 01:28:58.347737609 +0100
+@@ -6,6 +6,7 @@
+ 
+ #pragma once
+ 
++#include <git2/types.h>
+ #include <git2/blame.h>
+ 
+ #include <QList>
+--- kommit-v1.7.1/src/libkommit/blamehunk.h	2024-11-27 17:39:41.000000000 +0100
++++ kommit-v1.7.1/src/libkommit/blamehunk.h	2026-12-03 01:28:58.347795269 +0100
+@@ -6,6 +6,7 @@
+ 
+ #pragma once
+ 
++#include <git2/types.h>
+ #include <git2/blame.h>
+ 
+ #include <Kommit/Commit>
