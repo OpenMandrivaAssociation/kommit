@@ -63,7 +63,7 @@ Development package for kommit.
 %{_iconsdir}/hicolor/scalable/apps/kommit.svg
 %{_iconsdir}/hicolor/scalable/actions/*
 %{_datadir}/metainfo/org.kde.kommit.appdata.xml
-%{_libdir}/plugins/dolphin/vcs/kommitdolphinplugin.so
+%{_libdir}/qt6/plugins/dolphin/vcs/kommitdolphinplugin.so
 %{_datadir}/qlogging-categories6/kommit.categories
 
 %files devel
