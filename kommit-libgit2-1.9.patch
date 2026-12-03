@@ -20,3 +20,13 @@ including the header that defines them.
  #include <git2/blame.h>
  
  #include <Kommit/Commit>
+--- kommit-v1.7.1/src/libkommit/options/blameoptions.h	2024-11-27 17:39:41.000000000 +0100
++++ kommit-v1.7.1/src/libkommit/options/blameoptions.h	2026-12-03 05:10:00.000000000 +0100
+@@ -10,6 +10,7 @@
+ #include <QScopedPointer>
+ #include <QSharedPointer>
+ 
++#include <git2/types.h>
+ #include <git2/blame.h>
+ 
+ namespace Git
