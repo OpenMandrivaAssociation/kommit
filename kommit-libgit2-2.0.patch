@@ -1,5 +1,18 @@
-libgit2 2.0: checkout progress callbacks return int, and the packfile
-delta constants are no longer object types.
+libgit2 2.0: checkout progress callbacks return int, the packfile
+delta constants are no longer object types, and
+GIT_CONFIG_LEVEL_PROGRAMDATA is gone.
+--- kommit-v1.7.1/src/libkommit/config.h
++++ kommit-v1.7.1/src/libkommit/config.h
+@@ -28,7 +28,9 @@
+     bool operator!=(const ConfigEntry &other);
+ 
+     enum class Level {
++#if LIBGIT2_VERSION_MAJOR < 2
+         Programdata = GIT_CONFIG_LEVEL_PROGRAMDATA,
++#endif
+         System = GIT_CONFIG_LEVEL_SYSTEM,
+         Xdg = GIT_CONFIG_LEVEL_XDG,
+         Global = GIT_CONFIG_LEVEL_GLOBAL,
 --- kommit-v1.7.1/src/libkommit/entities/object.h
 +++ kommit-v1.7.1/src/libkommit/entities/object.h
 @@ -32,8 +32,6 @@
