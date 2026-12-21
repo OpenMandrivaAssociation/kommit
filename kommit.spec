@@ -1,11 +1,12 @@
 Name:           kommit
 Version:        1.7.1
-Release:        3
+Release:        4
 Summary:        Graphical Git Client
 License:        GPL-3.0-only
 URL:            https://apps.kde.org/kommit
 Source0:        https://download.kde.org/stable/%{name}/%{name}-v%{version}.tar.xz
 Patch0:         kommit-libgit2-1.9.patch
+Patch1:         kommit-libgit2-2.0.patch
 #Source0:        https://invent.kde.org/sdk/kommit/-/archive/v%{version}/kommit-v%{version}.tar.bz2
 
 BuildRequires:  appstream

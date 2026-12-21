@@ -1,0 +1,56 @@
+libgit2 2.0: checkout progress callbacks return int, and the packfile
+delta constants are no longer object types.
+--- kommit-v1.7.1/src/libkommit/entities/object.h
++++ kommit-v1.7.1/src/libkommit/entities/object.h
+@@ -32,8 +32,6 @@
+         Tree = GIT_OBJECT_TREE,
+         Blob = GIT_OBJECT_BLOB,
+         Tag = GIT_OBJECT_TAG,
+-        OfsDelta = GIT_OBJECT_OFS_DELTA,
+-        RefDelta = GIT_OBJECT_REF_DELTA,
+     };
+     Object();
+     explicit Object(git_object *obj);
+--- kommit-v1.7.1/src/libkommit/entities/tree.cpp
++++ kommit-v1.7.1/src/libkommit/entities/tree.cpp
+@@ -229,8 +229,6 @@
+         case GIT_OBJECT_ANY:
+         case GIT_OBJECT_INVALID:
+         case GIT_OBJECT_TAG:
+-        case GIT_OBJECT_OFS_DELTA:
+-        case GIT_OBJECT_REF_DELTA:
+             break;
+         }
+         return 0;
+--- kommit-v1.7.1/src/libkommit/observers/cloneobserver.h
++++ kommit-v1.7.1/src/libkommit/observers/cloneobserver.h
+@@ -22,7 +22,7 @@
+                                   const git_diff_file *workdir,
+                                   void *payload);
+ 
+-void git_helper_checkout_progress_cb(const char *path, size_t completed_steps, size_t total_steps, void *payload);
++int git_helper_checkout_progress_cb(const char *path, size_t completed_steps, size_t total_steps, void *payload);
+ 
+ void git_helper_checkout_perfdata_cb(const git_checkout_perfdata *perfdata, void *payload);
+ }
+--- kommit-v1.7.1/src/libkommit/observers/cloneobserver.cpp
++++ kommit-v1.7.1/src/libkommit/observers/cloneobserver.cpp
+@@ -30,15 +30,15 @@
+     return 0;
+ }
+ 
+-void git_helper_checkout_progress_cb(const char *path, size_t completed_steps, size_t total_steps, void *payload)
++int git_helper_checkout_progress_cb(const char *path, size_t completed_steps, size_t total_steps, void *payload)
+ {
+     auto observer = reinterpret_cast<Git::CloneObserver *>(payload);
+ 
+     if (!observer)
+-        return;
++        return 0;
+ 
+     Q_EMIT observer->checkoutProgress(QString{path}, static_cast<int>(completed_steps), static_cast<int>(total_steps));
+-    return;
++    return 0;
+ }
+ 
+ void git_helper_checkout_perfdata_cb(const git_checkout_perfdata *perfdata, void *payload)
